@@ -1,0 +1,82 @@
+{
+  "/email/send": {
+    "post": {
+      "tags": [
+        "Email"
+      ],
+      "summary": "Send email via queue",
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SchemaPostEmail"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SchemaResponseEmail"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "/email/send-bulk": {
+    "post": {
+      "tags": [
+        "Email"
+      ],
+      "summary": "Send bulk emails via queue",
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SchemaPostBulkEmail"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SchemaResponseBulkEmail"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "/email/queue-status": {
+    "get": {
+      "tags": [
+        "Email"
+      ],
+      "summary": "Get email queue status",
+      "responses": {
+        "200": {
+          "description": "OK",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SchemaResponseQueueStatus"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

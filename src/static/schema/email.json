@@ -1,0 +1,173 @@
+{
+  "SchemaPostEmail": {
+    "type": "object",
+    "required": ["to", "subject"],
+    "properties": {
+      "to": {
+        "type": "string",
+        "format": "email",
+        "description": "Recipient email address"
+      },
+      "subject": {
+        "type": "string",
+        "description": "Email subject"
+      },
+      "html": {
+        "type": "string",
+        "description": "HTML content of the email"
+      },
+      "text": {
+        "type": "string",
+        "description": "Plain text content of the email"
+      },
+      "from": {
+        "type": "string",
+        "format": "email",
+        "description": "Sender email address (optional)"
+      },
+      "cc": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "email"
+        },
+        "description": "CC recipients"
+      },
+      "bcc": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "email"
+        },
+        "description": "BCC recipients"
+      },
+      "attachments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Email attachments"
+      },
+      "priority": {
+        "type": "string",
+        "enum": ["low", "normal", "high"],
+        "description": "Email priority"
+      },
+      "maxRetries": {
+        "type": "integer",
+        "description": "Maximum retry attempts"
+      },
+      "metadata": {
+        "type": "object",
+        "description": "Additional metadata"
+      }
+    }
+  },
+  "SchemaPostBulkEmail": {
+    "type": "object",
+    "required": ["emails"],
+    "properties": {
+      "emails": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/SchemaPostEmail"
+        },
+        "description": "Array of email objects"
+      },
+      "template": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string"
+          },
+          "html": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "description": "Common template for all emails"
+      }
+    }
+  },
+  "SchemaResponseEmail": {
+    "type": "object",
+    "properties": {
+      "messageId": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": ["queued", "sent", "failed"]
+      },
+      "timestamp": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  },
+  "SchemaResponseBulkEmail": {
+    "type": "object",
+    "properties": {
+      "total": {
+        "type": "integer"
+      },
+      "successful": {
+        "type": "integer"
+      },
+      "failed": {
+        "type": "integer"
+      },
+      "results": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/SchemaResponseEmail"
+        }
+      },
+      "errors": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "index": {
+              "type": "integer"
+            },
+            "error": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "SchemaResponseQueueStatus": {
+    "type": "object",
+    "properties": {
+      "isConnected": {
+        "type": "boolean"
+      },
+      "queueName": {
+        "type": "string"
+      },
+      "exchangeName": {
+        "type": "string"
+      },
+      "timestamp": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  }
+}
